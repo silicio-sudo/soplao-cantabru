@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de instalación · Soplao Cántabru</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #17181c;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; page-break-after: always; overflow: hidden;
+          position: relative; background: #fff; padding: 18mm 17mm 15mm 17mm; }
+  .page:last-child { page-break-after: auto; }
+  .dark { background: #0a0b0d; color: #f5f6f7; }
+  .red { color: #e30613; }
+  .muted { color: #6b7280; }
+  h1 { font-size: 34pt; line-height: 1.05; margin: 0 0 4mm 0; font-weight: 800; letter-spacing: -0.6px; }
+  h2 { font-size: 20pt; margin: 0 0 3mm 0; font-weight: 800; }
+  h3 { font-size: 11.5pt; margin: 7mm 0 2mm 0; font-weight: 700; color: #e30613;
+       text-transform: uppercase; letter-spacing: 1.1px; }
+  p, li { font-size: 10pt; line-height: 1.55; margin: 0 0 2.4mm 0; }
+  ul, ol { margin: 0 0 3mm 0; padding-left: 5.5mm; }
+  li { margin-bottom: 1.8mm; }
+  .tag { display: inline-block; background: #fdecee; color: #b0040e; font-size: 7.8pt;
+         font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+         padding: 2mm 3mm; border-radius: 3mm; margin-bottom: 3mm; }
+  .dark .tag { background: #2a0a0d; color: #ff6b70; }
+  .rule { height: 3px; background: #e30613; width: 34mm; margin: 5mm 0 6mm 0; }
+  .box { background: #f6f7f9; border-left: 3px solid #e30613; padding: 4mm 5mm; margin: 4mm 0; }
+  .box.warn { background: #fff8e6; border-left-color: #eab308; }
+  .box.ok { background: #eefbf2; border-left-color: #22c55e; }
+  .box p:last-child { margin-bottom: 0; }
+  .num { display: inline-block; width: 8mm; height: 8mm; border-radius: 50%; background: #e30613;
+         color: #fff; text-align: center; line-height: 8mm; font-weight: 800; font-size: 10pt;
+         margin-right: 2mm; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 9pt; }
+  th { background: #0a0b0d; color: #fff; text-align: left; padding: 2.4mm; font-size: 8.2pt; }
+  td { border-bottom: 1px solid #e5e7eb; padding: 2.2mm 2.4mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .kbd { background: #eef0f3; border: 1px solid #d6d9de; border-radius: 1.2mm; padding: 0.6mm 1.8mm;
+         font-family: Consolas, monospace; font-size: 8.8pt; }
+  .shot { width: 68mm; border-radius: 3.5mm; border: 1px solid #23272e; float: right;
+          margin: 0 0 4mm 7mm; }
+  .footer { position: absolute; left: 17mm; right: 17mm; bottom: 8mm; display: flex;
+            justify-content: space-between; font-size: 7.8pt; color: #9ca3af;
+            border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+  .dark .footer { border-top-color: #23272e; color: #6b7280; }
+  .steps p { margin-bottom: 3mm; }
+</style>
+</head>
+<body>
+
+<div class="page dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+  <div>
+    <div class="tag">Manual de instalación · v1.0</div>
+    <div style="background:#fff;border-radius:5mm;padding:6mm;width:150mm">
+      <img src="img/logo2x.png" style="width:100%;display:block" alt="Soplao">
+    </div>
+  </div>
+  <div>
+    <h1>SOPLAO<br><span class="red">CÁNTABRU</span></h1>
+    <p style="font-size:15pt;color:#9aa1ab;line-height:1.4;margin-top:4mm">
+      Cómo instalar la app en tu Android<br>en menos de un minuto</p>
+    <div class="rule"></div>
+    <p class="muted" style="font-size:9pt;line-height:1.8">
+      Android 8.0 o superior · APK firmado<br>
+      No requiere cuenta ni Google Play<br>
+      Manual de uso completo: <b style="color:#fff">manual_uso_soplao_cantabru.pdf</b>
+    </p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Instalación</span><span>1</span></div>
+</div>
+
+<div class="page">
+  <div class="tag">Antes de empezar</div>
+  <h2>Qué necesitas</h2>
+  <div class="rule"></div>
+  <img class="shot" src="img/splash.png" alt="Arranque">
+  <ul>
+    <li>Un teléfono Android <b>8.0 o superior</b>.</li>
+    <li>El archivo <b>Soplao-Cantabru-1.0.apk</b> (unos 2,4 MB).</li>
+    <li>Entre <b>200 y 500 MB</b> libres para tracks, mapas y fotos.</li>
+    <li>GPS activo y, si quieres voz, el motor de voz en español.</li>
+  </ul>
+  <div class="box">
+    <p><b>¿De dónde sale el APK?</b> Te lo habrá pasado quien te entregue la app: por WhatsApp,
+    correo, Drive, USB o la carpeta de Descargas. No necesitas buscar nada en Google Play.</p>
+  </div>
+  <h3>Antes de instalar</h3>
+  <p>Comprueba que el archivo se llama exactamente <b>Soplao-Cantabru-1.0.apk</b>. Si tu móvil
+  o el navegador le han añadido <span class="kbd">.zip</span> al final, quita esa extensión.</p>
+  <div class="box warn">
+    <p><b>No instales APKs de sitios desconocidos.</b> Este proyecto se distribuye directamente.
+    Si dudas del archivo, pide que te lo envíen de nuevo.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Instalación</span><span>2</span></div>
+</div>
+
+<div class="page">
+  <div class="tag">Paso a paso</div>
+  <h2>Instalar el APK</h2>
+  <div class="rule"></div>
+  <div class="steps">
+    <p><span class="num">1</span> <b>Copia el APK al teléfono.</b> Por cable (carpeta Descargas),
+    por WhatsApp (abre el archivo desde el chat) o desde Drive.</p>
+    <p><span class="num">2</span> <b>Abre el archivo.</b> Desde la notificación de descarga o desde
+    <i>Archivos › Descargas</i>. Verás una pantalla con el nombre de la app.</p>
+    <p><span class="num">3</span> <b>Permite la fuente.</b> Si Android bloquea la instalación,
+    pulsa <b>Ajustes</b> y activa <b>Permitir desde esta fuente</b>. Vuelve atrás con la flecha.</p>
+    <p><span class="num">4</span> <b>Instalar.</b> Pulsa el botón <b>Instalar</b>. Si Play Protect
+    muestra un aviso, elige <b>Instalar de todos modos</b>. Es normal en apps fuera de Play.</p>
+    <p><span class="num">5</span> <b>Abrir.</b> Pulsa <b>Abrir</b> o busca <b>Soplao Cántabru</b>
+    en el cajón de aplicaciones.</p>
+  </div>
+  <div class="box ok">
+    <p><b>Listo.</b> La primera vez tarda unos segundos en preparar los tracks. Después entra
+    directamente en la pantalla de modalidades.</p>
+  </div>
+  <h3>Si no encuentras el botón «Instalar»</h3>
+  <ul>
+    <li>El archivo está corrupto o incompleto: vuelve a copiarlo.</li>
+    <li>Ya hay una versión instalada con otra firma: desinstala la anterior y repite.</li>
+    <li>El móvil no permite instalar apps externas: actívalo en <i>Ajustes › Seguridad</i>.</li>
+  </ul>
+  <div class="footer"><span>Soplao Cántabru · Instalación</span><span>3</span></div>
+</div>
+
+<div class="page">
+  <div class="tag">Primera apertura</div>
+  <h2>Permisos y voz</h2>
+  <div class="rule"></div>
+  <h3>Permisos que pedirá</h3>
+  <table>
+    <tr><th>Permiso</th><th>Cuándo</th><th>Qué pasa si lo deniegas</th></tr>
+    <tr><td>Ubicación precisa</td><td>Al iniciar una prueba</td>
+        <td>No se puede navegar ni grabar. La app te lleva a Ajustes.</td></tr>
+    <tr><td>Notificaciones</td><td>Al iniciar una prueba</td>
+        <td>La grabación funciona, pero no verás el aviso fijo.</td></tr>
+    <tr><td>Cámara</td><td>Solo al pulsar FOTO</td>
+        <td>No podrás hacer fotos, el resto funciona.</td></tr>
+    <tr><td>Bluetooth</td><td>Solo al conectar sensores</td>
+        <td>No habrá pulso, cadencia ni potencia.</td></tr>
+  </table>
+  <p>Elige <b>Mientras usas la app</b> en ubicación. La app necesita el GPS también con la pantalla
+  apagada: si el móvil te pregunta, permite la actividad en segundo plano.</p>
+
+  <h3>Activar la voz offline</h3>
+  <p>Para que te hable sin cobertura, instala la voz española en el propio teléfono:</p>
+  <p><span class="num">1</span> <b>Ajustes › Sistema › Idiomas e introducción de texto</b>.</p>
+  <p><span class="num">2</span> <b>Salida de texto a voz</b> › <b>Motor de Google</b>.</p>
+  <p><span class="num">3</span> Instala la voz <b>Español (España)</b> y marca
+  <b>Usar voz sin conexión</b>.</p>
+  <p><span class="num">4</span> Abre Soplao Cántabru y comprueba el botón <b>VOZ</b> en la
+  pantalla de carrera.</p>
+
+  <div class="box warn">
+    <p><b>Batería.</b> En Ajustes del teléfono, quita la optimización de batería para
+    Soplao Cántabru si vas a hacer una ultra. Así el sistema no cerrará la grabación en
+    segundo plano.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Instalación</span><span>4</span></div>
+</div>
+
+<div class="page">
+  <div class="tag">Alternativa</div>
+  <h2>Instalar por USB (opcional)</h2>
+  <div class="rule"></div>
+  <p>Si prefieres hacerlo desde un ordenador, puedes usar <b>adb</b>. Solo hace falta si eres
+  usuario avanzado; el método normal es el del archivo APK.</p>
+  <p><span class="num">1</span> Activa <b>Opciones de desarrollador</b> y <b>Depuración USB</b>
+  en el teléfono.</p>
+  <p><span class="num">2</span> Conecta el teléfono y comprueba con <span class="kbd">adb devices</span>.</p>
+  <p><span class="num">3</span> Instala con:</p>
+  <p style="background:#0a0b0d;color:#e5e7eb;padding:4mm;border-radius:2mm;font-family:Consolas,monospace;font-size:9pt">
+    adb install -r Soplao-Cantabru-1.0.apk</p>
+  <p><span class="num">4</span> Abre la app y concede los permisos.</p>
+
+  <h3>Actualizar a una versión nueva</h3>
+  <p>Instala el nuevo APK encima del actual. Se conservan actividades, fotos, ajustes y mapas
+  descargados. No desinstales si quieres mantener el historial.</p>
+
+  <h3>Desinstalar</h3>
+  <p>Mantén pulsado el icono y elige <b>Desinstalar</b>. Se borran también las actividades y las
+  fotos guardadas en la app. Exporta antes los GPX que quieras conservar.</p>
+
+  <div class="box">
+    <p><b>Siguiente paso.</b> Abre el <b>manual de uso</b> para aprender a elegir prueba,
+    descargar el mapa offline y sacar partido a los avisos de voz.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Instalación</span><span>5</span></div>
+</div>
+
+</body>
+</html>

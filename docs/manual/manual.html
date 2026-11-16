@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de uso · Soplao Cántabru</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #17181c;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; page-break-after: always; overflow: hidden;
+          position: relative; background: #fff; padding: 17mm 16mm 14mm 16mm; }
+  .page:last-child { page-break-after: auto; }
+  .dark { background: #0a0b0d; color: #f5f6f7; }
+  .red { color: #e30613; }
+  .muted { color: #6b7280; }
+  .rule { height: 3px; background: #e30613; width: 34mm; margin: 5mm 0 6mm 0; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 4mm 0; font-weight: 800; letter-spacing: -0.5px; }
+  h2 { font-size: 19pt; margin: 0 0 3mm 0; font-weight: 800; letter-spacing: -0.3px; }
+  h3 { font-size: 12pt; margin: 6mm 0 1.5mm 0; font-weight: 700; color: #e30613;
+       text-transform: uppercase; letter-spacing: 1.2px; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1mm 0; font-weight: 700; }
+  p, li { font-size: 9.6pt; line-height: 1.55; margin: 0 0 2.2mm 0; }
+  ul, ol { margin: 0 0 2.5mm 0; padding-left: 5mm; }
+  li { margin-bottom: 1.4mm; }
+  .lead { font-size: 11pt; line-height: 1.5; }
+  .small { font-size: 8pt; line-height: 1.45; }
+  .tag { display: inline-block; background: #fdecee; color: #b0040e; font-size: 7.6pt;
+         font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+         padding: 2mm 3mm; border-radius: 3mm; margin-bottom: 3mm; }
+  .dark .tag { background: #2a0a0d; color: #ff6b70; }
+  .cover { display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .logo { background: #fff; border-radius: 5mm; padding: 6mm; width: 150mm; }
+  .cover .logo img { width: 100%; display: block; }
+  .cover h1 { font-size: 46pt; margin-top: 20mm; }
+  .cover .sub { font-size: 15pt; color: #9aa1ab; margin-top: 3mm; line-height: 1.4; }
+  .cover .meta { font-size: 9pt; color: #6b7280; line-height: 1.7; }
+  .cover .stripe { height: 8mm; background: #e30613; width: 58mm; margin-top: 8mm; }
+  .cols { display: flex; gap: 7mm; }
+  .col { flex: 1; }
+  .col.narrow { flex: 0 0 76mm; }
+  .shot { width: 100%; border-radius: 3mm; border: 1px solid #23272e; display: block; }
+  .shot.wide { width: 100%; }
+  .cap { font-size: 7.6pt; color: #6b7280; margin-top: 1.6mm; text-align: center; }
+  .box { background: #f6f7f9; border-left: 3px solid #e30613; padding: 4mm 5mm;
+         border-radius: 0 2mm 2mm 0; margin: 3.5mm 0; }
+  .box.warn { background: #fff8e6; border-left-color: #eab308; }
+  .box.darkbox { background: #14161a; border-left-color: #e30613; color: #d7dbe0; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 8.6pt; }
+  th { background: #0a0b0d; color: #fff; text-align: left; padding: 2.2mm 2.5mm; font-size: 8pt;
+       letter-spacing: 0.4px; }
+  td { border-bottom: 1px solid #e5e7eb; padding: 2mm 2.5mm; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  .metric { display: flex; gap: 4mm; margin: 3mm 0; }
+  .metric div { flex: 1; background: #f6f7f9; border-radius: 2.5mm; padding: 3mm; }
+  .metric b { display: block; font-size: 15pt; }
+  .metric span { font-size: 7.6pt; color: #6b7280; text-transform: uppercase; letter-spacing: 0.8px; }
+  .footer { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex;
+            justify-content: space-between; font-size: 7.6pt; color: #9ca3af;
+            border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+  .dark .footer { border-top-color: #23272e; color: #6b7280; }
+  .num { display: inline-block; width: 7mm; height: 7mm; border-radius: 50%; background: #e30613;
+         color: #fff; text-align: center; line-height: 7mm; font-weight: 800; font-size: 9pt;
+         margin-right: 2mm; }
+  .kbd { background: #eef0f3; border: 1px solid #d6d9de; border-radius: 1.2mm; padding: 0.5mm 1.6mm;
+         font-family: Consolas, monospace; font-size: 8.4pt; }
+  .toc li { font-size: 10pt; margin-bottom: 2.4mm; }
+  .toc b { display: inline-block; width: 9mm; color: #e30613; }
+  .twocol { column-count: 2; column-gap: 8mm; }
+  .twocol p, .twocol li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<div class="page dark cover">
+  <div>
+    <div class="tag">Manual de uso · versión 1.0</div>
+    <div class="logo"><img src="img/logo2x.png" alt="Los 10.000 del Soplao"></div>
+  </div>
+  <div>
+    <h1>SOPLAO<br><span class="red">CÁNTABRU</span></h1>
+    <div class="sub">Navegación, cortes y voz para<br>Los 10.000 del Soplao</div>
+    <div class="stripe"></div>
+  </div>
+  <div class="meta">
+    Guía completa de instalación, uso y avisos de carrera<br>
+    Edición 2027 · Cabezón de la Sal · Cantabria<br><br>
+    Aplicación no oficial. Datos y tracks: diezmildelsoplao.com
+  </div>
+</div>
+
+<!-- ================= INDICE ================= -->
+<div class="page">
+  <div class="tag">Contenido</div>
+  <h2>Lo que tienes en la mano</h2>
+  <div class="rule"></div>
+  <p class="lead">Soplao Cántabru es una app Android para llevar las pruebas de Los 10.000 del Soplao
+  en el bolsillo: track oficial, mapa sin cobertura, avituallamientos, cortes, tiempo y avisos por voz
+  para no tener que mirar el móvil.</p>
+  <div class="cols" style="margin-top:6mm">
+    <div class="col">
+      <ol class="toc">
+        <li><b>01</b> Qué hace la app</li>
+        <li><b>02</b> Instalación y permisos</li>
+        <li><b>03</b> Primer arranque</li>
+        <li><b>04</b> Modalidades y pruebas</li>
+        <li><b>05</b> La ficha de la prueba</li>
+        <li><b>06</b> Mapas offline</li>
+        <li><b>07</b> Empezar la prueba</li>
+        <li><b>08</b> La pantalla de carrera</li>
+        <li><b>09</b> Avisos por voz</li>
+        <li><b>10</b> Cortes y estrategia</li>
+        <li><b>11</b> Meteorología</li>
+        <li><b>12</b> Fotos</li>
+        <li><b>13</b> Terminar, GPX y Strava</li>
+        <li><b>14</b> Historial y ajustes</li>
+        <li><b>15</b> Problemas frecuentes</li>
+        <li><b>16</b> Datos, límites y créditos</li>
+      </ol>
+    </div>
+    <div class="col narrow">
+      <img class="shot" src="img/home.png" alt="Pantalla principal">
+      <div class="cap">Pantalla principal de Soplao Cántabru</div>
+    </div>
+  </div>
+  <div class="box" style="margin-top:7mm">
+    <p><b>Aviso importante.</b> Esta aplicación es una herramienta de apoyo y <b>no sustituye</b>
+    al rutómetro oficial, a las instrucciones de la organización ni al criterio del corredor.
+    En carrera manda siempre la organización. No uses el móvil mientras circulas por carretera:
+    para eso está la voz.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>1</span></div>
+</div>
+
+<!-- ================= 01 QUE HACE ================= -->
+<div class="page">
+  <div class="tag">01 · La app</div>
+  <h2>Qué hace exactamente</h2>
+  <div class="rule"></div>
+  <div class="metric">
+    <div><b>3</b><span>modalidades de bici</span></div>
+    <div><b>4</b><span>modalidades a pie</span></div>
+    <div><b>10</b><span>distancias cargadas</span></div>
+    <div><b>100%</b><span>offline tras descargar</span></div>
+  </div>
+  <h3>Lo esencial</h3>
+  <ul>
+    <li><b>Tracks oficiales ya incluidos.</b> BTT 150, 110 y 70; Gravel 110; E-Bike 70;
+      Maratón 40; Ultramaratón 110 y 75; Ruta a pie 40; Speed Trail 21.</li>
+    <li><b>Mapa offline de la zona.</b> Descargas una vez el corredor de la prueba y funciona
+      sin cobertura, que es lo habitual en Cabuérniga, Saja y el valle del Nansa.</li>
+    <li><b>Rutómetro vivo.</b> Puntos de control, cortes, agua, avituallamiento líquido y sólido,
+      asistencia sanitaria y mecánica, con la hora de paso estimada.</li>
+    <li><b>Voz.</b> Te dice el kilómetro, el ritmo, cuánto queda, la hora de llegada y si vas
+      bien o mal para cada corte. También avisa si te sales del track o si cambia el tiempo.</li>
+    <li><b>Grabación y GPX.</b> Guarda tu ruta con GPS, fotos y sensores; luego la compartes
+      o la subes a Strava.</li>
+  </ul>
+
+  <h3>Cómo está pensada</h3>
+  <div class="cols">
+    <div class="col">
+      <h4>Antes de la prueba</h4>
+      <p>Eliges modalidad y distancia, ves el perfil, revisas los cortes, descargas el mapa
+      y compruebas la previsión. Puedes dejar el móvil preparado la noche anterior.</p>
+      <h4>Durante la prueba</h4>
+      <p>La pantalla queda encendida, el GPS graba y la voz avisa. Si guardas el móvil,
+      la grabación y los avisos siguen en segundo plano.</p>
+    </div>
+    <div class="col">
+      <h4>Al terminar</h4>
+      <p>Se guarda la actividad con distancia, tiempo, desnivel, fotos y track. Puedes
+      exportar el GPX a Descargas, compartirlo por WhatsApp o correo, o abrirlo en Strava.</p>
+      <h4>Sin cuentas</h4>
+      <p>No hay registro, no hay nube obligatoria y no se envía tu ubicación a ningún servidor
+      propio. Solo se consultan mapas y meteo por internet cuando tú lo pides.</p>
+    </div>
+  </div>
+  <div class="box darkbox">
+    <p><b>Consejo de batería.</b> Para una ultra de 15 horas, lleva el móvil en modo avión
+    con el mapa ya descargado. La app no necesita datos para navegar, avisar ni grabar.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>2</span></div>
+</div>
+
+<!-- ================= 02 INSTALACION ================= -->
+<div class="page">
+  <div class="tag">02 · Instalación</div>
+  <h2>Instalar la app en Android</h2>
+  <div class="rule"></div>
+  <p>La app se distribuye como archivo <b>APK</b>, fuera de Google Play. El proceso tarda menos
+  de un minuto y solo se hace una vez.</p>
+
+  <h3>Requisitos</h3>
+  <ul>
+    <li>Android <b>8.0 o superior</b> (API 26).</li>
+    <li>GPS y, recomendable, brújula. Para el mapa offline, unos <b>200 MB libres</b>.</li>
+    <li>Voz en español instalada en el teléfono (Google TTS). Se explica abajo.</li>
+  </ul>
+
+  <h3>Pasos</h3>
+  <p><span class="num">1</span> Copia el archivo <b>Soplao-Cantabru-1.0.apk</b> al teléfono
+  (cable, WhatsApp, Drive o correo).</p>
+  <p><span class="num">2</span> Abre el archivo desde el gestor de archivos o desde la notificación
+  de descarga.</p>
+  <p><span class="num">3</span> Android preguntará si permites instalar apps de esa fuente.
+  Pulsa <b>Ajustes</b>, activa <b>Permitir desde esta fuente</b> y vuelve atrás.</p>
+  <p><span class="num">4</span> Pulsa <b>Instalar</b>. Si aparece un aviso de Play Protect,
+  elige <b>Instalar de todos modos</b>: el APK está firmado, pero no está publicado en Play.</p>
+  <p><span class="num">5</span> Abre <b>Soplao Cántabru</b> desde el cajón de aplicaciones.</p>
+
+  <div class="box warn">
+    <p><b>¿No aparece el archivo?</b> En algunos móviles hay que abrir <i>Archivos › Descargas</i>
+    y tocar el APK. Si el navegador lo bloquea, usa el gestor de archivos del sistema.</p>
+  </div>
+
+  <h3>Permisos de la primera vez</h3>
+  <table>
+    <tr><th>Permiso</th><th>Para qué</th><th>Obligatorio</th></tr>
+    <tr><td>Ubicación precisa</td><td>Navegar por el track y grabar la ruta</td><td>Sí</td></tr>
+    <tr><td>Notificaciones</td><td>Mantener la grabación en segundo plano</td><td>Recomendado</td></tr>
+    <tr><td>Cámara (solo al usarla)</td><td>Hacer fotos durante la prueba</td><td>No</td></tr>
+    <tr><td>Bluetooth</td><td>Sensores de pulso, cadencia y potencia</td><td>No</td></tr>
+  </table>
+
+  <h3>Voz en español sin internet</h3>
+  <p>Ve a <b>Ajustes › Sistema › Idiomas e introducción de texto › Salida de texto a voz</b>,
+  elige <b>Motor de Google</b>, instala la voz <b>Español (España)</b> y marca
+  <b>Usar voz sin conexión</b>. La app prioriza automáticamente esa voz offline.</p>
+
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>3</span></div>
+</div>
+
+<!-- ================= 03 PRIMER ARRANQUE ================= -->
+<div class="page">
+  <div class="tag">03 · Primer arranque</div>
+  <h2>La primera vez que abres la app</h2>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p>Al abrir la app verás el arranque con el logo del Soplao mientras se preparan los tracks.
+      La primera vez tarda unos segundos: el teléfono convierte los GPX oficiales en un formato
+      rápido y los guarda. Las siguientes veces entra en un segundo.</p>
+      <p>Después llegas a la pantalla principal. Arriba está el logo y la fecha de la prueba.
+      Debajo, las dos familias:</p>
+      <ul>
+        <li><b>BICI</b>: BTT, Gravel y E-Bike.</li>
+        <li><b>TRAIL</b>: Maratón, Ultramaratón, Ruta a pie y Speed Trail.</li>
+      </ul>
+      <p>Cada tarjeta muestra las distancias disponibles. Toca una para elegir la tuya.</p>
+      <h3>Si ya hay una prueba en curso</h3>
+      <p>Verás una tarjeta roja <b>PRUEBA EN CURSO</b>. Tócala para volver a la navegación
+      sin detener la grabación.</p>
+    </div>
+    <div class="col narrow">
+      <img class="shot" src="img/home.png" alt="Inicio">
+      <div class="cap">Inicio: modalidades, herramientas y últimas actividades</div>
+    </div>
+  </div>
+  <div class="box">
+    <p><b>Herramientas rápidas.</b> <b>Historial</b> guarda tus actividades; <b>Mapa offline</b>
+    gestiona las zonas descargadas; <b>Ajustes</b> controla voz, mapas y copias. Abajo tienes
+    <b>Entreno libre</b> para grabar una salida sin prueba.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>4</span></div>
+</div>
+
+<!-- ================= 04 MODALIDADES ================= -->
+<div class="page">
+  <div class="tag">04 · Modalidades</div>
+  <h2>Elegir la prueba correcta</h2>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col narrow">
+      <img class="shot" src="img/lista.png" alt="Lista BTT">
+      <div class="cap">Distancias de BTT con sus cortes</div>
+    </div>
+    <div class="col">
+      <p>Al tocar una modalidad se abre la lista de distancias. Cada tarjeta indica:</p>
+      <ul>
+        <li><b>Kilómetros y desnivel</b> (D+ y D-).</li>
+        <li><b>Número de puntos</b> del rutómetro.</li>
+        <li><b>Hora de salida</b> oficial.</li>
+        <li><b>Número de cortes</b> con hora fija.</li>
+      </ul>
+      <p>Pulsa <b>VER TRACK Y RUTÓMETRO</b> para entrar en la ficha.</p>
+      <h3>Las diez distancias</h3>
+      <table>
+        <tr><th>Modalidad</th><th>Km</th><th>Salida</th></tr>
+        <tr><td>BTT 150</td><td>149,3</td><td>08:00</td></tr>
+        <tr><td>BTT 110</td><td>119,0</td><td>08:00</td></tr>
+        <tr><td>BTT 70</td><td>76,4</td><td>08:00</td></tr>
+        <tr><td>Gravel 110</td><td>119,0</td><td>08:00</td></tr>
+        <tr><td>E-Bike 70</td><td>76,4</td><td>08:00</td></tr>
+        <tr><td>Maratón</td><td>40,4</td><td>08:00</td></tr>
+        <tr><td>Ruta a pie</td><td>40,4</td><td>08:00</td></tr>
+        <tr><td>Ultramaratón 110</td><td>112,8</td><td>00:00</td></tr>
+        <tr><td>Ultramaratón 75</td><td>75,9</td><td>00:00</td></tr>
+        <tr><td>Speed Trail</td><td>21,4</td><td>08:00</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>5</span></div>
+</div>
+
+<!-- ================= 05 FICHA ================= -->
+<div class="page">
+  <div class="tag">05 · Ficha de la prueba</div>
+  <h2>Todo lo importante, de un vistazo</h2>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col narrow">
+      <img class="shot" src="img/ficha.png" alt="Ficha BTT 110">
+      <div class="cap">Ficha de la BTT 110: mapa, perfil, voz y meteo</div>
+    </div>
+    <div class="col">
+      <h3>Mapa</h3>
+      <p>El track completo con los puntos del rutómetro. Los puntos rojos son cortes; el verde,
+      la meta. Si no has descargado la zona, el mapa necesita internet; el track siempre está
+      disponible.</p>
+      <h3>Perfil</h3>
+      <p>Altimetría real del GPX con marcas en cada punto de control. La línea blanca vertical
+      avanza con tu posición durante la prueba.</p>
+      <h3>Rutómetro</h3>
+      <p>Debajo tienes la lista completa: nombre, kilómetro, servicios y hora de corte. La hora
+      de paso que aparece a la derecha es una estimación con ritmo de referencia
+      (15 km/h en bici, 5 km/h a pie).</p>
+      <h3>Avisos de voz</h3>
+      <p>Elige cada cuántos kilómetros quieres el resumen de ritmo: <b>AUTO</b>, 1, 2, 5 o 10 km.
+      En AUTO se usa 5 km en bici y 1 km a pie. Los avisos de corte y de avituallamiento
+      son independientes y siempre se dicen.</p>
+      <h3>Meteo</h3>
+      <p>Previsión por puntos de la ruta con la hora estimada de paso. Si la prueba está a más
+      de 16 días, se muestra la previsión de hoy a la hora de salida y se indica claramente.</p>
+    </div>
+  </div>
+  <div class="box">
+    <p><b>Antes de salir.</b> Comprueba tres cosas: que el track dice la distancia correcta,
+    que has descargado el mapa offline y que la voz está activada en Ajustes.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>6</span></div>
+</div>
+
+<!-- ================= 06 OFFLINE ================= -->
+<div class="page">
+  <div class="tag">06 · Mapas offline</div>
+  <h2>Preparar la zona sin cobertura</h2>
+  <div class="rule"></div>
+  <p>La prueba discurre por valles con cobertura irregular. Descarga el mapa en casa, con wifi,
+  y olvídate del roaming y de las baterías.</p>
+
+  <h3>Descarga directa desde la prueba</h3>
+  <p><span class="num">1</span> Entra en la ficha de tu prueba.</p>
+  <p><span class="num">2</span> Pulsa <b>DESCARGAR MAPA OFFLINE</b>.</p>
+  <p><span class="num">3</span> Verás el progreso: porcentaje, teselas descargadas y fallos.
+  No cierres la app; puedes seguir usando el móvil, pero deja la descarga terminar.</p>
+  <p><span class="num">4</span> Cuando acabe, el botón vuelve a su sitio y aparece
+  <b>Zona descargada</b>. Se guarda para siempre hasta que la borres.</p>
+
+  <div class="metric">
+    <div><b>12–15</b><span>niveles de zoom</span></div>
+    <div><b>3 km</b><span>corredor alrededor del track</span></div>
+    <div><b>~2.000</b><span>teselas por prueba</span></div>
+    <div><b>2–5 min</b><span>con buena conexión</span></div>
+  </div>
+
+  <h3>Comprobar que funciona</h3>
+  <p>Activa el <b>modo avión</b> y abre el mapa de la prueba. Si las calles y los caminos siguen
+  ahí, la descarga está bien. Si ves un fondo liso, repite la descarga con wifi.</p>
+
+  <h3>Gestionar el espacio</h3>
+  <p>En <b>Inicio › Mapa offline</b> puedes ver las zonas, el espacio que ocupan y borrarlas.
+  Una prueba completa ronda <b>30–60 MB</b> según el detalle y la zona.</p>
+
+  <div class="box warn">
+    <p><b>Consejo.</b> Descarga también la zona si vas a hacer un reconocimiento previo.
+    Es la misma descarga y evita sorpresas el día de la carrera.</p>
+  </div>
+  <div class="box">
+    <p><b>Sin cobertura no hay previsión nueva.</b> La meteo se consulta por internet. Los avisos
+    de cambio de tiempo solo pueden actualizarse cuando el teléfono recupera señal; el resto de
+    funciones (track, cortes, voz, grabación) siguen funcionando.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>7</span></div>
+</div>
+
+<!-- ================= 07 EMPEZAR ================= -->
+<div class="page">
+  <div class="tag">07 · Salida</div>
+  <h2>Empezar la prueba</h2>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p><span class="num">1</span> En la ficha, pulsa <b>INICIAR PRUEBA · NAVEGACIÓN Y VOZ</b>.</p>
+      <p><span class="num">2</span> La primera vez pedirá permiso de ubicación. Acepta
+      <b>Mientras usas la app</b> y permite también las notificaciones.</p>
+      <p><span class="num">3</span> Verás una cuenta atrás de 3 segundos. Sirve para que te coloques
+      y para dar tiempo al GPS.</p>
+      <p><span class="num">4</span> Cuando la voz diga <i>«Señal GPS buena. Navegación activa»</i>,
+      ya estás grabando y navegando.</p>
+      <p>La pantalla se queda encendida. Si pulsas atrás, la app te ofrece <b>OCULTAR</b>:
+      la grabación y la voz siguen en segundo plano con una notificación fija.</p>
+      <div class="box">
+        <p><b>Si empiezas tarde.</b> No pasa nada: la app usa la hora real. Los márgenes de corte
+        se calculan contra la hora oficial de cierre, así que verás el margen reducirse solo.</p>
+      </div>
+    </div>
+    <div class="col narrow">
+      <img class="shot" src="img/carrera.png" alt="Pantalla de carrera">
+      <div class="cap">Pantalla de carrera en marcha</div>
+    </div>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>8</span></div>
+</div>
+
+<!-- ================= 08 PANTALLA ================= -->
+<div class="page">
+  <div class="tag">08 · La pantalla</div>
+  <h2>Qué significa cada dato</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Elemento</th><th>Qué es</th><th>Cómo usarlo</th></tr>
+    <tr><td><b>PRÓXIMO PUNTO</b></td><td>El siguiente control, avituallamiento, agua o meta</td>
+        <td>Es el dato que más mirarás: distancia, llegada estimada y corte</td></tr>
+    <tr><td><b>CORTE</b></td><td>Hora límite oficial de ese punto</td>
+        <td>Verde si llegas con margen; amarillo si vas justo; rojo si llegas tarde</td></tr>
+    <tr><td><b>KM</b></td><td>Distancia grabada por GPS</td><td>Puede diferir un poco del rutómetro</td></tr>
+    <tr><td><b>TIEMPO</b></td><td>Tiempo en movimiento</td><td>Se pausa solo al pararte</td></tr>
+    <tr><td><b>RITMO / MEDIA</b></td><td>Min/km a pie o km/h en bici</td><td>Media de toda la prueba</td></tr>
+    <tr><td><b>RESTAN</b></td><td>Kilómetros que quedan del track</td><td>No es la distancia al próximo punto</td></tr>
+    <tr><td><b>LLEGADA</b></td><td>Hora estimada de meta</td><td>Con tu ritmo actual, no con el de referencia</td></tr>
+    <tr><td><b>Barra roja</b></td><td>Progreso del recorrido</td><td>Se llena al avanzar</td></tr>
+    <tr><td><b>Perfil</b></td><td>Altimetría y posición</td><td>La línea blanca marca dónde estás</td></tr>
+  </table>
+  <h3>La botonera</h3>
+  <div class="cols">
+    <div class="col">
+      <p><b>II · PAUSA.</b> Detiene el cronómetro y la distancia, pero no el GPS ni los avisos.
+      Vuelve a pulsar para reanudar.</p>
+      <p><b>FOTO.</b> Abre la cámara y guarda la foto con la ubicación y la hora. Se añadirá
+      a la actividad al terminar.</p>
+    </div>
+    <div class="col">
+      <p><b>VOZ.</b> Activa o desactiva los avisos al instante. El icono se apaga cuando
+      está en silencio.</p>
+      <p><b>■ · TERMINAR.</b> Pide confirmación y guarda la actividad. Después verás el resumen
+      y podrás exportar el GPX.</p>
+    </div>
+  </div>
+  <div class="box darkbox">
+    <p><b>Fuera del track.</b> Si te alejas más de 70 m, aparece una banda roja
+    <b>FUERA DEL TRACK</b> y la voz te avisa. Vuelve al recorrido mirando el mapa o la línea azul.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>9</span></div>
+</div>
+
+<!-- ================= 09 VOZ ================= -->
+<div class="page">
+  <div class="tag">09 · Voz</div>
+  <h2>Lo que te va diciendo</h2>
+  <div class="rule"></div>
+  <p class="lead">La voz usa el motor del teléfono, así que funciona sin cobertura. Los mensajes
+  son cortos y se encolan: nunca se pisan unos a otros.</p>
+
+  <h3>Al empezar</h3>
+  <p><i>«Empieza BTT 110 kilómetros. Salida oficial a las 8:00. Previsión ahora, 12 grados,
+  probabilidad de lluvia 10 por ciento. Te aviso de los cortes, avituallamientos y del ritmo.
+  ¡Suerte!»</i></p>
+
+  <h3>Cada X kilómetros</h3>
+  <p><i>«Kilómetro 25 de 119. Media 18,4 kilómetros por hora. Quedan 94 kilómetros.
+  Llegada estimada a las 14:12.»</i></p>
+  <p>A pie añade el ritmo: <i>«Ritmo medio 6 minutos 20 segundos por kilómetro»</i>.</p>
+
+  <h3>Antes de un punto</h3>
+  <p>A 3 km y a 700 m del punto, con su tipo y su corte:</p>
+  <p><i>«En 3 kilómetros, Renedo. Avituallamiento sólido, asistencia mecánica. Corte a las 16:00,
+  vas con 48 minutos de margen.»</i></p>
+  <p>Si el margen baja de 12 minutos, avisa otra vez: <i>«Atención, solo 9 minutos de margen
+  para el corte de Renedo a las 16:00. Aprieta el ritmo.»</i></p>
+
+  <h3>Otros avisos</h3>
+  <ul>
+    <li><b>Mitad del recorrido</b> con lo que llevas y lo que queda.</li>
+    <li><b>Desvío:</b> «Te has desviado del track. Vuelve al recorrido.»</li>
+    <li><b>Cambio de tiempo:</b> si sube la lluvia o cambia la temperatura de forma brusca.</li>
+    <li><b>Meta:</b> «Meta. Has completado BTT 110 km. Enhorabuena.»</li>
+  </ul>
+
+  <div class="box warn">
+    <p><b>Si no habla.</b> Comprueba el botón VOZ, el volumen multimedia y que el motor TTS
+    tenga español instalado. En algunos móviles hay que descargar la voz y marcarla como offline.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>10</span></div>
+</div>
+
+<!-- ================= 10 CORTES ================= -->
+<div class="page">
+  <div class="tag">10 · Estrategia</div>
+  <h2>Cortes: cómo leerlos y anticiparte</h2>
+  <div class="rule"></div>
+  <p>Cada corte tiene una hora fija. La app compara la <b>hora real</b> con la llegada estimada
+  según tu ritmo reciente (últimos 5 minutos) y tu media.</p>
+
+  <div class="metric">
+    <div><b>&gt; 15 min</b><span>margen cómodo · verde</span></div>
+    <div><b>0–15 min</b><span>justo · amarillo</span></div>
+    <div><b>&lt; 0</b><span>llegas tarde · rojo</span></div>
+  </div>
+
+  <h3>Qué hacer si el margen baja</h3>
+  <ul>
+    <li>Mira cuánto queda hasta el corte y cuántos minutos tienes. La app ya lo dice por voz.</li>
+    <li>No esperes al último avituallamiento: come y bebe mientras pedaleas o caminas.</li>
+    <li>En bici, agrupa esfuerzos en los tramos rápidos y guarda para los puertos.</li>
+    <li>Si vas a llegar tarde, avisa a la organización y no fuerces: un corte es una norma de seguridad.</li>
+  </ul>
+
+  <h3>Por qué a veces cambia de color</h3>
+  <p>La estimación usa tu ritmo reciente. Si paras 10 minutos a comer, la llegada se retrasa y el
+  margen baja; cuando vuelves a moverte, se recupera. Es una foto del momento, no una condena.</p>
+
+  <div class="box">
+    <p><b>Dato importante.</b> Los cortes del rutómetro son horas de cierre. La app muestra
+    «CORTE 16:00 · 48 MIN DE MARGEN» cuando la llegada prevista es a las 15:12. Si el margen es
+    negativo, llegarías después del cierre: la organización puede retirarte el dorsal.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>11</span></div>
+</div>
+
+<!-- ================= ANEXO CORTES ================= -->
+<div class="page">
+  <div class="tag">Anexo · Rutómetro 2027</div>
+  <h2>Cortes oficiales, de un vistazo</h2>
+  <div class="rule"></div>
+  <p>Estas son las horas de cierre publicadas por la organización en los rutómetros 2027.
+  La app las lleva cargadas y las usa para calcular tu margen en tiempo real.</p>
+
+  <h3>BTT y Gravel</h3>
+  <table>
+    <tr><th>Prueba</th><th>Punto</th><th>Km</th><th>Cierre</th></tr>
+    <tr><td>BTT 150</td><td>Renedo</td><td>84,7</td><td><b>16:00</b></td></tr>
+    <tr><td>BTT 150</td><td>Negreo</td><td>90,8</td><td><b>17:00</b></td></tr>
+    <tr><td>BTT 150</td><td>Cruce desvío Puente Nansa</td><td>115,3</td><td><b>19:00</b></td></tr>
+    <tr><td>BTT 150</td><td>Meta Cabezón de la Sal</td><td>149,3</td><td><b>22:00</b></td></tr>
+    <tr><td>BTT 110 · Gravel</td><td>Renedo</td><td>85,3</td><td><b>16:00</b></td></tr>
+    <tr><td>BTT 110 · Gravel</td><td>Meta Cabezón de la Sal</td><td>119,0</td><td><b>22:00</b></td></tr>
+    <tr><td>BTT 70 · E-Bike</td><td>Juzmeana</td><td>32,5</td><td><b>11:00</b></td></tr>
+    <tr><td>BTT 70 · E-Bike</td><td>Renedo</td><td>42,7</td><td><b>16:00</b></td></tr>
+    <tr><td>BTT 70 · E-Bike</td><td>Meta Cabezón de la Sal</td><td>76,4</td><td><b>22:00</b></td></tr>
+  </table>
+
+  <h3>A pie</h3>
+  <table>
+    <tr><th>Prueba</th><th>Punto</th><th>Km</th><th>Cierre</th></tr>
+    <tr><td>Maratón</td><td>Ruente</td><td>10,1</td><td><b>12:02</b></td></tr>
+    <tr><td>Ruta a pie</td><td>Ruente</td><td>10,1</td><td><b>12:00</b></td></tr>
+    <tr><td>Maratón · Ruta a pie</td><td>Casa del Monte</td><td>18,6</td><td><b>14:00</b></td></tr>
+    <tr><td>Maratón · Ruta a pie</td><td>El Cerezo</td><td>29,5</td><td><b>19:00</b></td></tr>
+    <tr><td>Maratón · Ruta a pie</td><td>Meta Cabezón de la Sal</td><td>40,4</td><td><b>22:00</b></td></tr>
+    <tr><td>Speed Trail</td><td>Alto de Cos</td><td>12,4</td><td><b>12:00</b></td></tr>
+    <tr><td>Speed Trail</td><td>Meta Cabezón de la Sal</td><td>21,4</td><td><b>15:00</b></td></tr>
+    <tr><td>Ultramaratón 110 · 75</td><td>Meta Cabezón de la Sal</td><td>112,8 · 75,9</td><td><b>22:00</b></td></tr>
+  </table>
+
+  <div class="box warn">
+    <p><b>Ultramaratón.</b> El rutómetro 2027 con los cortes intermedios aún no estaba publicado
+    cuando se creó esta versión. La app muestra los avituallamientos conocidos y el cierre de meta;
+    en cuanto la organización publique el rutómetro, se actualizarán los puntos.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>Anexo</span></div>
+</div>
+
+<!-- ================= 11 METEO ================= -->
+<div class="page">
+  <div class="tag">11 · Meteorología</div>
+  <h2>El tiempo durante la ruta</h2>
+  <div class="rule"></div>
+  <div class="cols">
+    <div class="col">
+      <p>La ficha muestra la previsión en varios puntos del recorrido, no solo en la salida.
+      Cada fila indica la <b>hora estimada de paso</b>, el <b>kilómetro</b>, la temperatura,
+      la probabilidad de lluvia y el estado del cielo.</p>
+      <h3>En carrera</h3>
+      <p>La app consulta el tiempo cada 20 minutos si hay cobertura. Si detecta un cambio
+      relevante, lo dice por voz:</p>
+      <ul>
+        <li>Subida de la probabilidad de lluvia de 20 puntos o más.</li>
+        <li>Caída de temperatura de 6 grados o más.</li>
+        <li>Subida de 8 grados o más.</li>
+      </ul>
+      <p>No es una alerta meteorológica oficial: es un aviso para que mires el cielo y actúes.</p>
+    </div>
+    <div class="col narrow">
+      <img class="shot" src="img/resumen.png" alt="Resumen">
+      <div class="cap">El resumen guarda también la meteo de la zona</div>
+    </div>
+  </div>
+  <div class="box warn">
+    <p><b>En el Soplao, el tiempo cambia.</b> Aunque la previsión diga sol, lleva cortavientos,
+    guantes y una capa impermeable. La app te ayuda, pero no sustituye al equipo.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>12</span></div>
+</div>
+
+<!-- ================= 12 FOTOS ================= -->
+<div class="page">
+  <div class="tag">12 · Fotos</div>
+  <h2>Fotos con ubicación</h2>
+  <div class="rule"></div>
+  <p>Durante la prueba, pulsa <b>FOTO</b>. Se abre la cámara del teléfono. Haz la foto y vuelve
+  a la app: se guarda una copia dentro de Soplao Cántabru con la <b>ubicación</b> y la <b>hora</b>
+  del momento.</p>
+  <h3>Al terminar</h3>
+  <ul>
+    <li>Las fotos aparecen en el <b>resumen</b> y en el detalle de la actividad.</li>
+    <li>En el mapa se marcan con un punto; al tocarlas se amplían.</li>
+    <li>Puedes añadir más fotos desde la galería en el detalle de la actividad, ya terminada.</li>
+    <li>Se guardan en la carpeta privada de la app, así que no se pierden al borrar la caché.</li>
+  </ul>
+  <div class="box">
+    <p><b>Consejo.</b> Haz fotos en los avituallamientos y en los puertos. La ubicación queda
+    asociada y luego es muy fácil reconstruir la crónica de la carrera.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>13</span></div>
+</div>
+
+<!-- ================= 13 GPX ================= -->
+<div class="page">
+  <div class="tag">13 · Al terminar</div>
+  <h2>Guardar, compartir y Strava</h2>
+  <div class="rule"></div>
+  <p>Al pulsar <b>TERMINAR</b> se guarda la actividad y se abre el resumen. Desde ahí o desde
+  <b>Historial</b> puedes hacer todo esto:</p>
+  <h3>Guardar el GPX</h3>
+  <p>Se crea un archivo <b>.gpx</b> en <b>Descargas/Soplao Cántabru</b>. Incluye track, hora,
+  altitud, velocidad y, si llevas sensores, pulso, cadencia y potencia. Sirve para Strava,
+  Wikiloc, Garmin o cualquier visor.</p>
+  <h3>Compartir</h3>
+  <p>Comparte el GPX por WhatsApp, correo, Drive o la app que quieras. También puedes compartir
+  el resumen en texto.</p>
+  <h3>Subir a Strava</h3>
+  <p>El botón <b>SUBIR A STRAVA</b> abre Strava con el archivo preparado. Si no tienes la app,
+  exporta el GPX y súbelo desde la web de Strava.</p>
+  <h3>Qué se guarda</h3>
+  <div class="metric">
+    <div><b>Track</b><span>GPS cada segundo</span></div>
+    <div><b>Fotos</b><span>con ubicación</span></div>
+    <div><b>Meteo</b><span>de la zona</span></div>
+    <div><b>Sensores</b><span>si los llevas</span></div>
+  </div>
+  <div class="box">
+    <p><b>Copia de seguridad.</b> En Ajustes puedes activar una copia completa en una carpeta
+    de tu nube. La app no sube nada por su cuenta: eres tú quien elige la carpeta.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>14</span></div>
+</div>
+
+<!-- ================= 14 HISTORIAL ================= -->
+<div class="page">
+  <div class="tag">14 · Después</div>
+  <h2>Historial, ajustes y entreno libre</h2>
+  <div class="rule"></div>
+  <h3>Historial</h3>
+  <p>Todas las actividades guardadas, con filtros por deporte y estadísticas semanales, mensuales
+  y anuales. Toca una actividad para ver el mapa, los parciales, el perfil, las fotos y las
+  opciones de exportación.</p>
+  <h3>Ajustes</h3>
+  <ul>
+    <li><b>Voz:</b> activar o desactivar y elegir el motor TTS.</li>
+    <li><b>Mapas:</b> modo online u offline por defecto.</li>
+    <li><b>Auto-pausa:</b> detiene el cronómetro al pararte.</li>
+    <li><b>Peso:</b> para el cálculo de calorías.</li>
+    <li><b>Copias:</b> carpeta de nube y restauración.</li>
+  </ul>
+  <h3>Entreno libre</h3>
+  <p>Graba una salida sin prueba, con los mismos avisos básicos de distancia y ritmo, pero sin
+  cortes ni rutómetro. Útil para entrenar el recorrido antes del día D.</p>
+  <div class="box warn">
+    <p><b>Batería.</b> Para pruebas de más de 8 horas, baja el brillo, activa modo avión y
+    lleva una batería externa. El GPS y la pantalla son los que más consumen.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>15</span></div>
+</div>
+
+<!-- ================= 15 PROBLEMAS ================= -->
+<div class="page">
+  <div class="tag">15 · Ayuda</div>
+  <h2>Problemas frecuentes</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Problema</th><th>Solución</th></tr>
+    <tr><td>No pasa de la pantalla de inicio</td>
+        <td>La primera vez tarda en preparar los tracks. Espera unos segundos. Si se queda
+        bloqueada, cierra y abre la app.</td></tr>
+    <tr><td>La voz no suena</td>
+        <td>Activa VOZ en la pantalla de carrera, sube el volumen multimedia e instala la voz
+        española offline en Ajustes del sistema.</td></tr>
+    <tr><td>El GPS tarda</td>
+        <td>Sal al exterior, espera 30–60 s y comprueba que la ubicación está en «Alta precisión».</td></tr>
+    <tr><td>El mapa sale en blanco</td>
+        <td>No has descargado la zona o la descarga falló. Repítela con wifi. El track y los
+        avisos funcionan igual.</td></tr>
+    <tr><td>La app se cierra al empezar</td>
+        <td>Comprueba que has dado permiso de ubicación y notificaciones. Reinicia el teléfono
+        si acabas de instalar.</td></tr>
+    <tr><td>El margen de corte baja de golpe</td>
+        <td>Has parado o el ritmo reciente ha bajado. La estimación se recalcula al moverte.</td></tr>
+    <tr><td>No encuentra el GPX</td>
+        <td>Busca en <b>Descargas/Soplao Cántabru</b>. En Android 13+ usa el selector de archivos
+        del resumen.</td></tr>
+  </table>
+  <div class="box darkbox">
+    <p><b>Antes de llamar a la organización</b>, comprueba que el track y el rutómetro de tu
+    modalidad son los correctos. La app muestra la distancia y la hora de salida en la ficha.</p>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>16</span></div>
+</div>
+
+<!-- ================= 16 DATOS ================= -->
+<div class="page">
+  <div class="tag">16 · Datos y créditos</div>
+  <h2>De dónde sale todo</h2>
+  <div class="rule"></div>
+  <p><b>Tracks y rutómetros:</b> página oficial de Los 10.000 del Soplao
+  (diezmildelsoplao.com), edición 2027. Los GPX se incluyen tal y como los publica la
+  organización; los puntos, cortes y servicios se han transcrito de los rutómetros oficiales.</p>
+  <p><b>Mapas:</b> teselas de OpenStreetMap, descargadas bajo demanda y guardadas en el teléfono.
+  © colaboradores de OpenStreetMap.</p>
+  <p><b>Meteorología:</b> Open-Meteo, sin clave de API.</p>
+  <p><b>La app:</b> proyecto independiente basado en el motor de RutaLibre. No está afiliada
+  a la organización de la prueba.</p>
+  <h3>Aviso legal</h3>
+  <p>Esta aplicación es una ayuda a la navegación y al entrenamiento. No garantiza la exactitud
+  de tracks, horas de corte, avituallamientos ni previsiones. La organización puede modificar
+  el recorrido, los horarios o los servicios sin previo aviso. En caso de discrepancia,
+  prevalece siempre la información oficial.</p>
+  <h3>Seguridad</h3>
+  <p>No mires la pantalla mientras circulas. Usa la voz y detente en un lugar seguro para
+  consultar el mapa. Lleva agua, comida, cortavientos y teléfono cargado. Respeta el entorno
+  del Parque Natural Saja-Besaya y las normas de la prueba.</p>
+  <div class="box">
+    <p><b>Contacto oficial:</b> info@diezmildelsoplao.com<br>
+    <b>Web:</b> www.diezmildelsoplao.com</p>
+  </div>
+  <div style="margin-top:14mm; display:flex; align-items:center; gap:8mm;">
+    <img src="img/logo.png" style="width:70mm" alt="Soplao">
+    <div class="small muted">Soplao Cántabru · v1.0<br>Manual de uso · Edición 2027<br>
+    Hecho en Cantabria para el Infierno Cántabro.</div>
+  </div>
+  <div class="footer"><span>Soplao Cántabru · Manual de uso</span><span>17</span></div>
+</div>
+
+</body>
+</html>

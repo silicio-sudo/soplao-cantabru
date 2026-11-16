@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0A0B0D</color>
+    <color name="surface">#141619</color>
+    <color name="surface2">#1C1F24</color>
+    <color name="surface3">#282C33</color>
+    <color name="accent">#E30613</color>
+    <color name="accent_dark">#B0040E</color>
+    <color name="accent_soft">#33E30613</color>
+    <color name="text">#F5F6F7</color>
+    <color name="muted">#9AA1AB</color>
+    <color name="muted2">#6B7280</color>
+    <color name="green">#22C55E</color>
+    <color name="blue">#3B82F6</color>
+    <color name="red">#E5484D</color>
+    <color name="divider">#23272E</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="map_bg">#101216</color>
+</resources>

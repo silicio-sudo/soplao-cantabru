@@ -1,0 +1,21 @@
+# Android / build
+build/
+.gradle/
+local.properties
+*.apk
+*.apk.idsig
+
+# Firma y secretos
+*.jks
+*.keystore
+keystore.properties
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+*.iml
+
+# Capturas temporales
+ui*.xml
